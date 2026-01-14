@@ -92,27 +92,21 @@ res.cookie('token', token, {
 
 Consideraciones de seguridad:
 
-Usar tokens de larga duración solo si es necesario.
-
-Implementar rotación de tokens.
-
-Invalidar tokens al cerrar sesión.
-
-Limitar acciones sensibles sin reautenticación.
+- Usar tokens de larga duración solo si es necesario.
+- Implementar rotación de tokens.
+- Invalidar tokens al cerrar sesión.
+- Limitar acciones sensibles sin reautenticación.
 
 ---
 ### 8. Manejo elegante de expiración del token (UX)
 
-Mostrar un mensaje: “Tu sesión ha expirado”.
-
-Redirigir automáticamente al login.
-
-Guardar la ruta actual antes de redirigir.
+- Mostrar un mensaje: “Tu sesión ha expirado”.
+- Redirigir automáticamente al login.
+- Guardar la ruta actual antes de redirigir.
 
 Ejemplo:
 
 navigate('/login', { state: { from: location.pathname } });
-
 
 Después del login, se devuelve al usuario a donde estaba.
 
@@ -121,11 +115,9 @@ Después del login, se devuelve al usuario a donde estaba.
 
 Posibles causas:
 
-Llamar res.json() y luego res.cookie().
-
-Enviar dos respuestas en la misma ruta.
-
-Falta de return después de un res.status().
+- Llamar res.json() y luego res.cookie().
+- Enviar dos respuestas en la misma ruta.
+- Falta de return después de un res.status().
 
 Orden correcto:
 
@@ -137,32 +129,26 @@ res.json({ message: 'OK' });
 Posibles causas y verificación:
 
 ❌ Falta credentials: 'include'
-
-Verificar en fetch.
+- Verificar en fetch.
 
 ❌ CORS mal configurado
-
-Revisar credentials: true y origin.
+- Revisar credentials: true y origin.
 
 ❌ secure: true en HTTP
+- Probar en HTTPS o cambiar a false en desarrollo.
 
-Probar en HTTPS o cambiar a false en desarrollo.
-
-Arquitectura
 ---
 ### 11. Comparación: localStorage vs Cookies
-Criterio	localStorage	Cookies HTTP-only
-Acceso JS	Sí	No
-Protección XSS	❌	✅
-Protección CSRF	❌	✅
-Uso en APIs	Fácil	Más complejo
-Seguridad	Media	Alta
+- Criterio	localStorage	Cookies HTTP-only
+- Acceso JS	Sí	No
+- Protección XSS	❌	✅
+- Protección CSRF	❌	✅
+- Uso en APIs	Fácil	Más complejo
+- Seguridad	Media	Alta
 
 Casos de uso:
-
-localStorage: tokens temporales, apps simples, prototipos.
-
-Cookies: autenticación real, producción, apps seguras.
+- localStorage: tokens temporales, apps simples, prototipos.
+- Cookies: autenticación real, producción, apps seguras.
 ---
 
 ### 12. Estrategia de migración en producción
@@ -170,20 +156,13 @@ Cookies: autenticación real, producción, apps seguras.
 Ejemplo: Migrar de localStorage a cookies.
 
 Estrategia:
-
-Aceptar ambos métodos temporalmente.
-
-Emitir cookie al hacer login.
-
-Mantener token antiguo hasta expirar.
-
-Eliminar soporte a localStorage progresivamente.
+- Aceptar ambos métodos temporalmente.
+- Emitir cookie al hacer login.
+- Mantener token antiguo hasta expirar.
+- Eliminar soporte a localStorage progresivamente.
 
 Rollback:
-
-Mantener lógica antigua activa.
-
-Feature flag para desactivar cookies.
-
-Logs y monitoreo de errores de autenticación.
+- Mantener lógica antigua activa.
+- Feature flag para desactivar cookies.
+- Logs y monitoreo de errores de autenticación.
 ---
